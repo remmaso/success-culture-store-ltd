@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - Success Culture Store. Complete your order with Payment on Delivery.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <title>Checkout - Success Culture Store</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23f68b1e' rx='20' width='100' height='100'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='50' font-weight='bold' fill='white'>SC</text></svg>">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .checkout-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .checkout-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #757575;
+        }
+        
+        .checkout-step.active {
+            color: #f68b1e;
+        }
+        
+        .checkout-step.completed {
+            color: #00a651;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        
+        .checkout-step.active .step-number {
+            background: #f68b1e;
+            color: white;
+        }
+        
+        .checkout-step.completed .step-number {
+            background: #00a651;
+            color: white;
+        }
+        
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+        }
+        
+        .checkout-form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .checkout-form-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f68b1e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkout-form-card h3 i {
+            color: #f68b1e;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .form-group label .required {
+            color: #e74c3c;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #f68b1e;
+            outline: none;
+        }
+        
+        .order-summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .order-summary-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f68b1e;
+        }
+        
+        .summary-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .summary-item-image {
+            width: 60px;
+            height: 60px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .summary-item-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .summary-item-info {
+            flex: 1;
+        }
+        
+        .summary-item-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .summary-item-qty {
+            font-size: 0.85rem;
+            color: #757575;
+        }
+        
+        .summary-item-price {
+            font-weight: 800;
+            color: #f68b1e;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-weight: 600;
+        }
+        
+        .summary-row.total {
+            border-top: 2px solid #e0e0e0;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        
+        .summary-row.total span:last-child {
+            color: #f68b1e;
+        }
+        
+        .payment-method-card {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-method-card h4 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option:hover,
+        .payment-option.selected {
+            border-color: #f68b1e;
+        }
+        
+        .payment-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #f68b1e;
+        }
+        
+        .payment-option-icon {
+            width: 50px;
+            height: 50px;
+            background: #fff3e6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #f68b1e;
+        }
+        
+        .payment-option-content h5 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+        
+        .payment-option-content p {
+            font-size: 0.85rem;
+            color: #757575;
+            margin: 0;
+        }
+        
+        .payment-badge {
+            background: #e8f5e9;
+            color: #00a651;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: auto;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .terms-checkbox input {
+            width: 20px;
+            height: 20px;
+            accent-color: #f68b1e;
+            margin-top: 3px;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: #757575;
+        }
+        
+        .terms-checkbox label a {
+            color: #f68b1e;
+        }
+        
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        .secure-checkout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            color: #757575;
+            font-size: 0.85rem;
+        }
+        
+        .secure-checkout i {
+            color: #00a651;
+        }
+        
+        .empty-cart-message {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-cart-message i {
+            font-size: 4rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart-message h2 {
+            margin-bottom: 10px;
+        }
+        
+        .empty-cart-message p {
+            color: #757575;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary-card {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkout-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            🛒 Secure Checkout - Payment on Delivery Available!
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">SC</div>
+                <div class="logo-text">
+                    Success Culture
+                    <span>STORE</span>
+                </div>
+            </a>
+            
+            <div style="flex: 1; text-align: center;">
+                <h2 style="color: white; margin: 0; font-size: 1.3rem;">
+                    <i class="fas fa-lock"></i> Secure Checkout
+                </h2>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Checkout Content -->
+    <div class="checkout-container">
+        <!-- Checkout Steps -->
+        <div class="checkout-steps">
+            <div class="checkout-step active">
+                <span class="step-number">1</span>
+                <span>Shipping</span>
+            </div>
+            <div class="checkout-step">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="checkout-step">
+                <span class="step-number">2</span>
+                <span>Payment</span>
+            </div>
+            <div class="checkout-step">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="checkout-step">
+                <span class="step-number">3</span>
+                <span>Confirm</span>
+            </div>
+        </div>
+        
+        <div id="checkout-content">
+            <!-- Content will be loaded by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal" style="text-align: center;">
+            <div class="modal-body" style="padding: 40px;">
+                <div style="width: 80px; height: 80px; background: #e8f5e9; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-check" style="font-size: 2.5rem; color: #00a651;"></i>
+                </div>
+                <h2 style="margin-bottom: 10px;">Order Placed Successfully!</h2>
+                <p style="color: #757575; margin-bottom: 10px;">Your order has been received and is being processed.</p>
+                <p style="font-weight: 700; font-size: 1.1rem; margin-bottom: 20px;">
+                    Order ID: <span id="order-id-display" style="color: #f68b1e;"></span>
+                </p>
+                <p style="color: #757575; margin-bottom: 30px;">
+                    <i class="fas fa-truck" style="color: #f68b1e;"></i> 
+                    You will pay on delivery. Our team will contact you shortly.
+                </p>
+                <a href="index.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-home"></i> Back to Store
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 50px;">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p>&copy; 2024 Success Culture Store. All rights reserved.</p>
+                <div class="payment-methods">
+                    <span><i class="fas fa-truck"></i> Pay on Delivery</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCheckoutPage();
+        });
+        
+        function loadCheckoutPage() {
+            const cart = JSON.parse(localStorage.getItem('scs_cart') || '[]');
+            const container = document.getElementById('checkout-content');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart-message">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your Cart is Empty</h2>
+                        <p>Add some items to your cart to proceed with checkout.</p>
+                        <a href="index.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-bag"></i> Start Shopping
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="checkout-content">
+                    <!-- Checkout Forms -->
+                    <div class="checkout-forms">
+                        <!-- Shipping Information -->
+                        <div class="checkout-form-card">
+                            <h3><i class="fas fa-shipping-fast"></i> Shipping Information</h3>
+                            <form id="checkout-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>First Name <span class="required">*</span></label>
+                                        <input type="text" id="first-name" placeholder="Enter first name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name <span class="required">*</span></label>
+                                        <input type="text" id="last-name" placeholder="Enter last name" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Email Address <span class="required">*</span></label>
+                                        <input type="email" id="email" placeholder="Enter email address" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number <span class="required">*</span></label>
+                                        <input type="tel" id="phone" placeholder="e.g., 08012345678" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Street Address <span class="required">*</span></label>
+                                    <input type="text" id="address" placeholder="House number and street name" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>City <span class="required">*</span></label>
+                                        <select id="city" required>
+                                            <option value="">Select City</option>
+                                            <option value="Lagos">Lagos</option>
+                                            <option value="Abuja">Abuja</option>
+                                            <option value="Port Harcourt">Port Harcourt</option>
+                                            <option value="Ibadan">Ibadan</option>
+                                            <option value="Kano">Kano</option>
+                                            <option value="Benin City">Benin City</option>
+                                            <option value="Kaduna">Kaduna</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>State <span class="required">*</span></label>
+                                        <select id="state" required>
+                                            <option value="">Select State</option>
+                                            <option value="Lagos">Lagos</option>
+                                            <option value="Abuja FCT">Abuja FCT</option>
+                                            <option value="Rivers">Rivers</option>
+                                            <option value="Oyo">Oyo</option>
+                                            <option value="Kano">Kano</option>
+                                            <option value="Edo">Edo</option>
+                                            <option value="Kaduna">Kaduna</option>
+                                            <option value="Delta">Delta</option>
+                                            <option value="Ogun">Ogun</option>
+                                            <option value="Anambra">Anambra</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Additional Information</label>
+                                    <textarea id="notes" rows="3" placeholder="Any special instructions for delivery..."></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Payment Method -->
+                        <div class="checkout-form-card">
+                            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                            <div class="payment-method-card">
+                                <div class="payment-option selected" onclick="selectPayment(this)">
+                                    <input type="radio" name="payment" checked>
+                                    <div class="payment-option-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="payment-option-content">
+                                        <h5>Pay on Delivery</h5>
+                                        <p>Pay with cash when your order arrives</p>
+                                    </div>
+                                    <span class="payment-badge">Recommended</span>
+                                </div>
+                                
+                                <div class="payment-option" onclick="selectPayment(this)">
+                                    <input type="radio" name="payment">
+                                    <div class="payment-option-icon">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <div class="payment-option-content">
+                                        <h5>Bank Transfer</h5>
+                                        <p>Transfer to our bank account</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="order-summary-card">
+                        <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+                        <div id="checkout-items">
+                            ${cart.map(item => `
+                                <div class="summary-item">
+                                    <div class="summary-item-image">
+                                        <img src="${item.image}" alt="${item.name}">
+                                    </div>
+                                    <div class="summary-item-info">
+                                        <div class="summary-item-name">${item.name}</div>
+                                        <div class="summary-item-qty">Qty: ${item.quantity}</div>
+                                    </div>
+                                    <div class="summary-item-price">₦${formatPrice(item.price * item.quantity)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>₦${formatPrice(getCartTotal())}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span style="color: #00a651;">Free</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>₦${formatPrice(getCartTotal())}</span>
+                        </div>
+                        
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+                        </div>
+                        
+                        <button class="btn btn-primary place-order-btn" onclick="placeOrder()">
+                            <i class="fas fa-lock"></i> Place Order
+                        </button>
+                        
+                        <div class="secure-checkout">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure checkout - Your data is protected</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function selectPayment(element) {
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('input').checked = false;
+            });
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        }
+        
+        function placeOrder() {
+            // Validate form
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const state = document.getElementById('state').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (!firstName || !lastName || !email || !phone || !address || !city || !state) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!terms) {
+                showToast('Please accept the terms and conditions', 'error');
+                return;
+            }
+            
+            // Create order
+            const order = {
+                id: 'ORD' + Date.now(),
+                items: JSON.parse(localStorage.getItem('scs_cart') || '[]'),
+                total: getCartTotal(),
+                customer: {
+                    name: `${firstName} ${lastName}`,
+                    email: email,
+                    phone: phone,
+                    address: address,
+                    city: city,
+                    state: state,
+                    notes: document.getElementById('notes')?.value || ''
+                },
+                paymentMethod: 'Pay on Delivery',
+                status: 'pending',
+                date: new Date().toISOString()
+            };
+            
+            // Save order
+            const orders = JSON.parse(localStorage.getItem('scs_orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('scs_orders', JSON.stringify(orders));
+            
+            // Clear cart
+            localStorage.setItem('scs_cart', '[]');
+            
+            // Show success modal
+            document.getElementById('order-id-display').textContent = order.id;
+            document.getElementById('success-modal').classList.add('active');
+        }
+        
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        
+        function getCartTotal() {
+            const cart = JSON.parse(localStorage.getItem('scs_cart') || '[]');
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+        
+        function showToast(message, type = 'success') {
+            const container = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags for SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Success Culture Store - Your trusted online shopping destination in Nigeria. Shop electronics, fashion, accessories and more with Payment on Delivery. Best prices guaranteed!">
+    <meta name="keywords" content="online shopping, Nigeria, electronics, fashion, accessories, payment on delivery, Jumia alternative, Success Culture Store">
+    <meta name="author" content="Success Culture Store">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Success Culture Store - Online Shopping in Nigeria">
+    <meta property="og:description" content="Shop the latest electronics, fashion, and accessories at the best prices. Payment on Delivery available!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://successculturestore.com">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Success Culture Store - Online Shopping in Nigeria">
+    <meta name="twitter:description" content="Shop the latest electronics, fashion, and accessories at the best prices. Payment on Delivery available!">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://successculturestore.com">
+    
+    <!-- Title -->
+    <title>Success Culture Store - Online Shopping in Nigeria | Electronics, Fashion, Accessories</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23f68b1e' rx='20' width='100' height='100'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='50' font-weight='bold' fill='white'>SC</text></svg>">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Success Culture Store",
+        "description": "Your trusted online shopping destination in Nigeria",
+        "url": "https://successculturestore.com",
+        "logo": "https://successculturestore.com/logo.png",
+        "priceRange": "$$",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "NG"
+        },
+        "sameAs": [
+            "https://facebook.com/successculturestore",
+            "https://twitter.com/successculturestore",
+            "https://instagram.com/successculturestore"
+        ]
+    }
+    </script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Top Promo Bar -->
+    <div class="top-bar">
+        <div class="container">
+            🎉 GRAND SALE! Up to 70% OFF on selected items. <a href="#">Shop Now</a> | Free Delivery on orders over ₦50,000
+        </div>
+    </div>
+    
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon">SC</div>
+                <div class="logo-text">
+                    Success Culture
+                    <span>STORE</span>
+                </div>
+            </a>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and categories...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <!-- User Dropdown -->
+                <div class="nav-action-btn user-dropdown">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                    <div class="user-dropdown-content">
+                        <a href="#" onclick="showLoginModal()"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                        <a href="#" onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="#" onclick="toggleAdminMode()"><i class="fas fa-user-shield"></i> Admin Login</a>
+                        <a href="admin.html" class="admin-link"><i class="fas fa-cog"></i> Admin Dashboard</a>
+                    </div>
+                </div>
+                
+                <!-- Help -->
+                <a href="#" class="nav-action-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help</span>
+                </a>
+                
+                <!-- Cart -->
+                <div class="nav-action-btn" data-cart>
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Categories Navigation -->
+    <div class="categories-nav">
+        <div class="categories-container">
+            <!-- Category Dropdown -->
+            <div class="category-dropdown">
+                <div class="category-btn">
+                    <i class="fas fa-bars"></i>
+                    <span>All Categories</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="category-menu">
+                    <a href="#" onclick="filterByCategory('Electronics')">
+                        <i class="fas fa-laptop"></i> Electronics
+                    </a>
+                    <a href="#" onclick="filterByCategory('Fashion')">
+                        <i class="fas fa-tshirt"></i> Fashion
+                    </a>
+                    <a href="#" onclick="filterByCategory('Accessories')">
+                        <i class="fas fa-glasses"></i> Accessories
+                    </a>
+                    <a href="#" onclick="filterByCategory('Home')">
+                        <i class="fas fa-home"></i> Home & Garden
+                    </a>
+                    <a href="#" onclick="filterByCategory('Sports')">
+                        <i class="fas fa-futbol"></i> Sports
+                    </a>
+                    <a href="#" onclick="filterByCategory('Beauty')">
+                        <i class="fas fa-spa"></i> Beauty
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Category Links -->
+            <div class="category-links">
+                <a href="#" class="active" onclick="filterByCategory('All')">All</a>
+                <a href="#" onclick="filterByCategory('Electronics')">Electronics</a>
+                <a href="#" onclick="filterByCategory('Fashion')">Fashion</a>
+                <a href="#" onclick="filterByCategory('Accessories')">Accessories</a>
+                <a href="#" onclick="filterByCategory('Home')">Home</a>
+                <a href="#" onclick="filterByCategory('Sports')">Sports</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <!-- Sidebar -->
+            <div class="hero-sidebar">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-bolt"></i> Flash Sales</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Top Deals</a></li>
+                    <li><a href="#"><i class="fas fa-truck"></i> Track Order</a></li>
+                    <li><a href="#"><i class="fas fa-headset"></i> Customer Service</a></li>
+                    <li><a href="#"><i class="fas fa-mobile-alt"></i> Download App</a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Slider -->
+            <div class="hero-main">
+                <div class="hero-slider">
+                    <!-- Slide 1 -->
+                    <div class="hero-slide active" style="background: linear-gradient(135deg, #fff3e6 0%, #fff 100%);">
+                        <div class="hero-slide-content">
+                            <h1> Mega Deals on Pulpits!</h1>
+                            <p>Get up to 70% off on the latest smartphones, laptops, and accessories. Limited time offer!</p>
+                            <a href="#products" class="btn btn-primary btn-lg">
+                                <i class="fas fa-shopping-bag"></i> Shop Now
+                            </a>
+                        </div>
+                        <div class="hero-slide-image">
+                            <img src="images/pulpi15.jpeg" alt="Electronics Sale">
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="hero-slide" style="background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);">
+                        <div class="hero-slide-content">
+                            <h1>Pulpit Special Offer</h1>
+                            <p>Discover the latest trends in Pulpit. Premium quality at affordable prices!</p>
+                            <a href="#products" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-tshirt"></i> Explore Fashion
+                            </a>
+                        </div>
+                        <div class="hero-slide-image">
+                            <img src="images/pulpit3.jpeg" alt="Fashion Collection">
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="hero-slide" style="background: linear-gradient(135deg, #e3f2fd 0%, #fff 100%);">
+                        <div class="hero-slide-content">
+                            <h1>Payment on Delivery</h1>
+                            <p>Shop with confidence! Pay only when you receive your order. No risk, all reward!</p>
+                            <a href="#products" class="btn btn-primary btn-lg">
+                                <i class="fas fa-box"></i> Start Shopping
+                            </a>
+                        </div>
+                        <div class="hero-slide-image">
+                            <img src="images/pulpit2.jpeg" alt="Payment on Delivery">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slider Dots -->
+                <div class="slider-dots">
+                    <span class="slider-dot active"></span>
+                    <span class="slider-dot"></span>
+                    <span class="slider-dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Flash Sales Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2><i class="fas fa-bolt" style="color: #f68b1e;"></i> Flash Sales</h2>
+                    <div class="flash-timer">
+                        <span class="timer-box">12</span>:
+                        <span class="timer-box">45</span>:
+                        <span class="timer-box">30</span>
+                    </div>
+                </div>
+                <a href="#" class="section-link">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="products-grid" id="flash-sales-grid">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Banner Section -->
+    <section class="banner-section">
+        <div class="container">
+            <div class="banners-grid">
+                <div class="banner-card">
+                    <div class="banner-content">
+                        <h3>Free Delivery</h3>
+                        <p>On orders over ₦50,000</p>
+                    </div>
+                    <div class="banner-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                </div>
+                <div class="banner-card blue">
+                    <div class="banner-content">
+                        <h3>Payment on Delivery</h3>
+                        <p>Pay when you receive</p>
+                    </div>
+                    <div class="banner-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                </div>
+                <div class="banner-card green">
+                    <div class="banner-content">
+                        <h3>Best Prices</h3>
+                        <p>Unbeatable deals daily</p>
+                    </div>
+                    <div class="banner-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>🔥 Top Products</h2>
+                </div>
+                <a href="#" class="section-link">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Shop by Category</h2>
+                </div>
+            </div>
+            <div class="categories-grid">
+                <a href="#" class="category-card" onclick="filterByCategory('Electronics'); document.getElementById('products').scrollIntoView();">
+                    <div class="category-card-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h4>Electronics</h4>
+                </a>
+                <a href="#" class="category-card" onclick="filterByCategory('Fashion'); document.getElementById('products').scrollIntoView();">
+                    <div class="category-card-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h4>Fashion</h4>
+                </a>
+                <a href="#" class="category-card" onclick="filterByCategory('Accessories'); document.getElementById('products').scrollIntoView();">
+                    <div class="category-card-icon">
+                        <i class="fas fa-glasses"></i>
+                    </div>
+                    <h4>Accessories</h4>
+                </a>
+                <a href="#" class="category-card" onclick="filterByCategory('Home'); document.getElementById('products').scrollIntoView();">
+                    <div class="category-card-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h4>Home</h4>
+                </a>
+                <a href="#" class="category-card" onclick="filterByCategory('Sports'); document.getElementById('products').scrollIntoView();">
+                    <div class="category-card-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h4>Sports</h4>
+                </a>
+                <a href="#" class="category-card" onclick="filterByCategory('Beauty'); document.getElementById('products').scrollIntoView();">
+                    <div class="category-card-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h4>Beauty</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About -->
+                <div class="footer-section">
+                    <h4>About Success Culture Store</h4>
+                    <p>Your trusted online shopping destination in Nigeria. We offer quality products at the best prices with payment on delivery.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Service -->
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get special offers and updates!</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success');">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Success Culture Store. All rights reserved.</p>
+                <div class="payment-methods">
+                    <span><i class="fas fa-truck"></i> Pay on Delivery</span>
+                    <span><i class="fas fa-credit-card"></i> Bank Transfer</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="cart-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be rendered by JavaScript -->
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₦0</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-lock"></i> Checkout
+            </a>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Sign In</h3>
+                <button class="modal-close" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Sign In
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 15px;">
+                    Don't have an account? <a href="#" onclick="closeModal('login-modal'); showRegisterModal();" style="color: #f68b1e;">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="register-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                <button class="modal-close" onclick="closeModal('register-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="register-form" onsubmit="event.preventDefault(); handleRegister();">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Create Account
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 15px;">
+                    Already have an account? <a href="#" onclick="closeModal('register-modal'); showLoginModal();" style="color: #f68b1e;">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="admin-login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-shield"></i> Admin Login</h3>
+                <button class="modal-close" onclick="closeModal('admin-login-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="admin-login-form" onsubmit="event.preventDefault(); handleAdminLogin();">
+                    <div class="form-group">
+                        <label>Admin Password</label>
+                        <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #757575; margin-bottom: 15px;">
+                        <i class="fas fa-info-circle"></i> Default password: admin123
+                    </p>
+                    <button type="submit" class="btn btn-secondary btn-lg" style="width: 100%;">
+                        <i class="fas fa-lock"></i> Access Admin Panel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // Modal Functions
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.add('active');
+        }
+        
+        function showRegisterModal() {
+            document.getElementById('register-modal').classList.add('active');
+        }
+        
+        function showAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Handle Login
+        function handleLogin() {
+            showToast('Login successful!', 'success');
+            closeModal('login-modal');
+        }
+        
+        // Handle Register
+        function handleRegister() {
+            showToast('Account created successfully!', 'success');
+            closeModal('register-modal');
+        }
+        
+        // Handle Admin Login
+        function handleAdminLogin() {
+            const password = document.getElementById('admin-password').value;
+            if (password === 'admin123') {
+                localStorage.setItem('scs_isAdmin', 'true');
+                showToast('Admin login successful!', 'success');
+                closeModal('admin-login-modal');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1000);
+            } else {
+                showToast('Invalid password!', 'error');
+            }
+        }
+        
+        // Toggle Admin Mode
+        function toggleAdminMode() {
+            showAdminLoginModal();
+        }
+        
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+        
+        // Close cart sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            const cartSidebar = document.querySelector('.cart-sidebar');
+            const cartBtn = document.querySelector('[data-cart]');
+            if (cartSidebar && !cartSidebar.contains(e.target) && !cartBtn.contains(e.target)) {
+                cartSidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
